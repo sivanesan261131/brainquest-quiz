@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BrainQuest – Interactive Quiz</title>
+    <meta
+      name="description"
+      content="BrainQuest is a small interactive quiz app: choose a topic, answer one question at a time, and get your final score."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">BQ</span>
+          <div>
+            <h1>BrainQuest</h1>
+            <p class="tagline">Pick a topic, answer one question at a time, see your score.</p>
+          </div>
+        </div>
+        <span class="badge">Interactive Quiz</span>
+      </header>
+
+      <main>
+        <!-- 1. Topic selection -->
+        <section id="screen-topics" class="screen is-active" aria-labelledby="topics-title">
+          <h2 id="topics-title" class="screen-title">Choose a topic</h2>
+          <p class="screen-sub">Each topic has 5 questions. You can change your mind until you begin.</p>
+          <div id="topic-list" class="topic-grid"></div>
+        </section>
+
+        <!-- 2. Quiz -->
+        <section id="screen-quiz" class="screen" aria-labelledby="question-text">
+          <div class="quiz-meta">
+            <span id="quiz-topic" class="chip">Topic</span>
+            <span id="quiz-progress-text" class="muted">Question 1 of 5</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-label="Quiz progress"
+          >
+            <div id="progress-bar" class="progress-fill"></div>
+          </div>
+
+          <div class="card question-card">
+            <p id="question-number" class="eyebrow">Question 1</p>
+            <h2 id="question-text" class="question-text">Question goes here</h2>
+            <div id="options" class="options" role="radiogroup" aria-label="Answer options"></div>
+          </div>
+
+          <div class="quiz-actions">
+            <button id="quit-btn" class="btn ghost" type="button">Quit</button>
+            <button id="next-btn" class="btn primary" type="button" disabled>Next question →</button>
+          </div>
+          <p class="hint">Tip: press <kbd>1</kbd>–<kbd>4</kbd> to choose and <kbd>Enter</kbd> to continue.</p>
+        </section>
+
+        <!-- 3. Results -->
+        <section id="screen-results" class="screen" aria-labelledby="results-title">
+          <div class="card results-card">
+            <p class="eyebrow">Results</p>
+            <h2 id="results-title" class="question-text">Nice work!</h2>
+
+            <div class="score-row">
+              <div class="score-ring" id="score-ring">
+                <span id="score-percent">0%</span>
+              </div>
+              <div>
+                <p class="score-fraction">
+                  You scored <strong id="score-value">0 / 5</strong>
+                </p>
+                <p id="score-message" class="muted">Here is how you did.</p>
+              </div>
+            </div>
+
+            <h3 class="review-title">Answer review</h3>
+            <ol id="review-list" class="review-list"></ol>
+          </div>
+
+          <div class="quiz-actions">
+            <button id="retry-btn" class="btn primary" type="button">Play this topic again</button>
+            <button id="home-btn" class="btn ghost" type="button">Choose another topic</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Questions and answers are stored in JavaScript arrays · Built with plain HTML, CSS &amp; JS
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
