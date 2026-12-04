@@ -18,9 +18,10 @@ time, and get a final score with a per-question review.
 ## Project structure
 
 ```
-index.html    Markup for the topic, quiz and results screens
-styles.css    All styling (responsive, dark theme)
-app.js        Quiz data (JavaScript arrays) and application logic
+index.html        Markup for the topic, quiz and results screens
+styles.css        All styling (responsive, dark theme)
+app.js            Quiz data (JavaScript arrays) and application logic
+CONTRIBUTING.md   How team members add questions and open pull requests
 ```
 
 ## Quiz data
@@ -67,7 +68,14 @@ directly in a browser.
 
 The project is a plain static site with no build step. On Vercel, import the
 repository and keep the framework preset on **Other** with the output directory
-left as the repository root — no configuration file is required.
+left as the repository root — no configuration file is required. Pushes to
+`main` redeploy automatically, and each Pull Request gets its own preview URL.
+
+## Contributing
+
+Team members: read [CONTRIBUTING.md](CONTRIBUTING.md) before your first change.
+It covers cloning, the branch → commit → push → Pull Request workflow, and the
+exact shape of a quiz question.
 
 ## How the flow works
 
